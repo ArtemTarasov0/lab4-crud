@@ -14,7 +14,7 @@ $counts = [
 ?>
 <div class="p-4 bg-white rounded shadow-sm">
     <h1 class="h3 mb-2">Система керування БД «Магазин електроніки» (TechShop)</h1>
-    <p class="text-muted mb-4">Лабораторна робота № 4 — PHP 8 + PDO + MySQL 8.4 у Docker.</p>
+    <p class="text-muted mb-4">Лабораторна робота № 4 - Створення веб-форми та взаємодія з БД.</p>
     <div class="row g-3">
         <div class="col-md-4"><div class="card"><div class="card-body">
             <h5>Категорії (<?= (int)$counts['categories'] ?>)</h5>
@@ -23,7 +23,7 @@ $counts = [
         </div></div></div>
         <div class="col-md-4"><div class="card"><div class="card-body">
             <h5>Товари (<?= (int)$counts['products'] ?>)</h5>
-            <p class="text-muted small">Каталог із пошуком та пагінацією.</p>
+            <p class="text-muted small">Каталог із пошуком та обліком залишків.</p>
             <a href="/products/index.php" class="btn btn-primary btn-sm">Відкрити</a>
         </div></div></div>
         <div class="col-md-4"><div class="card"><div class="card-body">
@@ -38,7 +38,7 @@ $counts = [
         </div></div></div>
         <div class="col-md-6"><div class="card"><div class="card-body">
             <h5>Склад замовлень (<?= (int)$counts['order_items'] ?>)</h5>
-            <p class="text-muted small">Позиції замовлень (M:N) + транзакції складу.</p>
+            <p class="text-muted small">Позиції замовлень + транзакції складу.</p>
             <a href="/order_items/index.php" class="btn btn-primary btn-sm">Відкрити</a>
         </div></div></div>
     </div>
