@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../../src/db.php';
 $pageTitle = 'Категорії товарів';
 require_once __DIR__ . '/../../src/header.php';
-
 $categories = db()->query('SELECT category_id, name FROM categories ORDER BY category_id')->fetchAll();
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">

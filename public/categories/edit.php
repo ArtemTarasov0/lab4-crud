@@ -22,13 +22,11 @@ $name = $category['name'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $name = trim($_POST['name'] ?? '');
-
     if ($name === '') {
         $errors['name'] = 'Назва категорії є обов’язковою.';
     } elseif (mb_strlen($name) > 255) {
         $errors['name'] = 'Максимальна довжина — 255 символів.';
     }
-
     if (!$errors) {
         $stmt = db()->prepare('UPDATE categories SET name = :name WHERE category_id = :id');
         $stmt->execute([':name' => $name, ':id' => $id]);
@@ -36,7 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('index.php');
     }
 }
-
 $pageTitle = 'Редагувати категорію';
 require_once __DIR__ . '/../../src/header.php';
 ?>

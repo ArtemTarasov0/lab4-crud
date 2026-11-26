@@ -1,10 +1,8 @@
 <?php
 require_once __DIR__ . '/../../src/db.php';
 require_once __DIR__ . '/../../src/helpers.php';
-
 $errors = [];
 $name = '';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $name = trim($_POST['name'] ?? '');
@@ -22,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('index.php');
     }
 }
-
 $pageTitle = 'Додати категорію';
 require_once __DIR__ . '/../../src/header.php';
 ?>

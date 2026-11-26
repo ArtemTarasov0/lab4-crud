@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../src/db.php';
 $pageTitle = 'Головна — TechShop';
 require_once __DIR__ . '/../src/header.php';
-
 $pdo = db();
 $counts = [
     'categories'  => $pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn(),

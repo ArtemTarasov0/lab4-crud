@@ -1,12 +1,10 @@
 <?php
 require_once __DIR__ . '/../../src/db.php';
 require_once __DIR__ . '/../../src/helpers.php';
-
 $pdo = db();
 $categories = $pdo->query('SELECT category_id, name FROM categories ORDER BY name')->fetchAll();
 $errors = [];
 $data = ['name' => '', 'category_id' => '', 'price' => '', 'stock_quantity' => '0'];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $data['name'] = trim($_POST['name'] ?? '');
@@ -41,7 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('index.php');
     }
 }
-
 $pageTitle = 'Додати товар';
 require_once __DIR__ . '/../../src/header.php';
 ?>

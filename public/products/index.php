@@ -2,18 +2,15 @@
 require_once __DIR__ . '/../../src/db.php';
 $pageTitle = 'Товари';
 require_once __DIR__ . '/../../src/header.php';
-
 $pdo = db();
 $q = trim($_GET['q'] ?? '');
 $page = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 5;
 $offset = ($page - 1) * $perPage;
-
 $where = '';
 if ($q !== '') {
     $where = 'WHERE p.name LIKE :q1 OR c.name LIKE :q2';
 }
-
 $countSql = "SELECT COUNT(*) FROM products p JOIN categories c ON p.category_id = c.category_id $where";
 $countStmt = $pdo->prepare($countSql);
 if ($q !== '') {
@@ -46,7 +43,6 @@ $products = $stmt->fetchAll();
     <h1 class="h3">Каталог товарів (<?= $totalRows ?>)</h1>
     <a href="create.php" class="btn btn-success">+ Додати товар</a>
 </div>
-
 <form method="get" class="row g-2 mb-3">
     <div class="col-md-5">
         <input type="text" name="q" class="form-control" placeholder="Пошук за назвою товару або категорією..." value="<?= h($q) ?>">
@@ -91,7 +87,6 @@ $products = $stmt->fetchAll();
     <?php endforeach; ?>
     </tbody>
 </table>
-
 <?php if ($totalPages > 1): ?>
 <nav>
     <ul class="pagination">
