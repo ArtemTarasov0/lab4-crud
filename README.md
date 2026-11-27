@@ -36,11 +36,11 @@ lab4-crud/
 
 База даних `techshop` складається з 5 пов'язаних таблиць (повний SQL-скрипт у `db/init/01_schema.sql`):
 
-- `categories (category_id, name)` — категорії товарів.
-- `products (product_id, category_id, name, price, stock_quantity)` — товари; зовнішній ключ `category_id` посилається на `categories` (`ON DELETE RESTRICT`).
-- `customers (customer_id, full_name, email, phone)` — клієнти магазину з унікальним полем `email`.
-- `orders (order_id, customer_id, order_date, status)` — замовлення клієнтів; зовнішній ключ `customer_id` посилається на `customers` (`ON DELETE RESTRICT`).
-- `order_items (order_id, product_id, quantity, unit_price)` — склад замовлень зі складеним первинним ключем `(order_id, product_id)`; зв'язок із `orders` має `ON DELETE CASCADE`, із `products` — `ON DELETE RESTRICT`.
+- `categories (category_id, name)` – категорії товарів.
+- `products (product_id, category_id, name, price, stock_quantity)` – товари; зовнішній ключ `category_id` посилається на `categories` (`ON DELETE RESTRICT`).
+- `customers (customer_id, full_name, email, phone)` – клієнти магазину з унікальним полем `email`.
+- `orders (order_id, customer_id, order_date, status)` – замовлення клієнтів; зовнішній ключ `customer_id` посилається на `customers` (`ON DELETE RESTRICT`).
+- `order_items (order_id, product_id, quantity, unit_price)` – склад замовлень зі складеним первинним ключем `(order_id, product_id)`; зв'язок із `orders` має `ON DELETE CASCADE`, із `products` – `ON DELETE RESTRICT`.
 
 ## Реалізовано
 
